@@ -1,12 +1,7 @@
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { Link, Route, Routes, useNavigate } from 'react-router-dom'
 import BookDetail from './pages/BookDetail.jsx'
 import HomePage from './pages/HomePage.jsx'
 import './App.css'
-
-function BookDetailRoute({ navigate }) {
-  const { id } = useParams()
-  return <BookDetail bookId={id} navigate={navigate} />
-}
 
 function App() {
   const routerNavigate = useNavigate()
@@ -26,7 +21,7 @@ function App() {
       </header>
       <Routes>
         <Route path="/" element={<HomePage navigate={navigate} />} />
-        <Route path="/books/:id" element={<BookDetailRoute navigate={navigate} />} />
+        <Route path="/books/:id" element={<BookDetail />} />
       </Routes>
       <footer className="site-footer">
         <span>Made for curious minds.</span>

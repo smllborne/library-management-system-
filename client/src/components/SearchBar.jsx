@@ -4,7 +4,7 @@ function SearchBar({ onSearch }) {
   const [value, setValue] = useState('')
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => onSearch(value.trim()), 350)
+    const timeoutId = window.setTimeout(() => onSearch(value.trim()), 400)
     return () => window.clearTimeout(timeoutId)
   }, [value, onSearch])
 

@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { fetchApi } from '../lib/api.js'
 
-function BookDetail({ bookId, navigate }) {
+function BookDetail() {
+  const { id: bookId } = useParams()
+  const routerNavigate = useNavigate()
   const [result, setResult] = useState(null)
   const [failedCoverId, setFailedCoverId] = useState(null)
+
+  const navigateHome = () => {
+    routerNavigate('/')
+    window.scrollTo(0, 0)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -34,7 +42,7 @@ function BookDetail({ bookId, navigate }) {
         <span className="state-icon">!</span>
         <h1>We couldn’t find that book.</h1>
         <p>{currentResult.error}</p>
-        <button className="text-button" type="button" onClick={() => navigate('/')}>← Back to the collection</button>
+        <button className="text-button" type="button" onClick={navigateHome}>← Back to the collection</button>
       </main>
     )
   }
@@ -43,7 +51,7 @@ function BookDetail({ bookId, navigate }) {
   const coverStyle = { '--cover-hue': `${(Number(book.id) * 47 + 18) % 360}` }
   return (
     <main className="detail-page">
-      <button className="back-link" type="button" onClick={() => navigate('/')}>← <span>Back to all books</span></button>
+      <button className="back-link" type="button" onClick={navigateHome}>← <span>Back to all books</span></button>
       <article className="detail-layout">
         <div className="detail-cover-wrap">
           <div className="detail-cover" style={coverStyle}>
@@ -72,7 +80,7 @@ function BookDetail({ bookId, navigate }) {
             <div><dt>Genre</dt><dd>{book.genre?.name || 'Not specified'}</dd></div>
             <div><dt>Copies in collection</dt><dd>{book.totalCopies}</dd></div>
           </dl>
-          <button className="detail-cta" type="button" onClick={() => navigate('/')}>Explore more books <span aria-hidden="true">→</span></button>
+          <button className="detail-cta" type="button" onClick={navigateHome}>Explore more books <span aria-hidden="true">→</span></button>
         </div>
       </article>
     </main>
