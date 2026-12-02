@@ -31,6 +31,16 @@
 $ npm install
 ```
 
+## Reading list migration
+
+Apply database migrations before starting the API:
+
+```bash
+$ npx prisma migrate deploy
+```
+
+After login or registration, the client sends the guest reading-list book IDs to the authenticated `POST /reading-list/merge` endpoint. The API stores them on the user's account and returns the merged list.
+
 ## Compile and run the project
 
 ```bash

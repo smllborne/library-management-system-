@@ -11,6 +11,41 @@
   border-bottom: 1px solid var(--line);
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+}
+
+.site-nav a,
+.form-footnote a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.form-footnote a:hover {
+  text-decoration: underline;
+}
+
+.reading-list-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.reading-list-count {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fffaf0;
+  background: var(--green);
+  font-size: 10px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -709,6 +744,93 @@
   background: #263d34;
 }
 
+.reading-list-cta {
+  margin: 0 8px 8px 0;
+}
+
+.form-page {
+  min-height: 480px;
+  padding: 54px 0 70px;
+  display: grid;
+  place-items: start center;
+}
+
+.form-panel {
+  width: min(100%, 480px);
+  padding: 34px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+}
+
+.form-panel h1 {
+  margin: 10px 0 25px;
+  font: 400 34px/1.1 var(--serif);
+}
+
+.app-form {
+  display: grid;
+  gap: 18px;
+}
+
+.app-form label {
+  display: grid;
+  gap: 7px;
+  color: #57574f;
+  font-size: 12px;
+}
+
+.app-form input,
+.app-form select {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 11px;
+  border: 1px solid #dcd7ca;
+  border-radius: 2px;
+  color: var(--ink);
+  background: #fffefa;
+  font: 13px var(--sans);
+}
+
+.app-form input:focus,
+.app-form select:focus {
+  outline: 2px solid #a45b4366;
+  border-color: var(--rust);
+}
+
+.app-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.form-error,
+.form-notice {
+  margin: 0;
+  color: #9a3e30;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.form-notice {
+  color: var(--green);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.form-footnote {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 .detail-state {
   min-height: 460px;
   padding: 60px 20px;
@@ -814,6 +936,23 @@
 
   .header-note {
     font-size: 10px;
+  }
+
+  .site-header {
+    gap: 12px;
+  }
+
+  .site-nav {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .site-nav a:nth-child(2) {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 26px 20px;
   }
 
   .brand {

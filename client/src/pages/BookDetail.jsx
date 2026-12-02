@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useReadingList } from '../context/useReadingList.js'
 import { fetchApi } from '../lib/api.js'
 
 function BookDetail() {
   const { id: bookId } = useParams()
   const routerNavigate = useNavigate()
+  const { readingList, addBook, removeBook } = useReadingList()
   const [result, setResult] = useState(null)
   const [failedCoverId, setFailedCoverId] = useState(null)
 
@@ -48,6 +50,7 @@ function BookDetail() {
   }
 
   const book = currentResult.book
+  const isInReadingList = readingList.some((item) => String(item.id) === String(book.id))
   const coverStyle = { '--cover-hue': `${(Number(book.id) * 47 + 18) % 360}` }
   return (
     <main className="detail-page">
@@ -80,6 +83,13 @@ function BookDetail() {
             <div><dt>Genre</dt><dd>{book.genre?.name || 'Not specified'}</dd></div>
             <div><dt>Copies in collection</dt><dd>{book.totalCopies}</dd></div>
           </dl>
+          <button
+            className="detail-cta reading-list-cta"
+            type="button"
+            onClick={() => isInReadingList ? removeBook(book.id) : addBook(book)}
+          >
+            {isInReadingList ? 'Remove from reading list' : 'Add to reading list'}
+          </button>
           <button className="detail-cta" type="button" onClick={navigateHome}>Explore more books <span aria-hidden="true">→</span></button>
         </div>
       </article>

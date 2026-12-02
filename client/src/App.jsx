@@ -1,6 +1,12 @@
-import { Link, Route, Routes, useNavigate } from 'react-router-dom'
+import { Route, Routes, useNavigate } from 'react-router-dom'
+import Navbar from './components/Navbar.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import { ReadingListProvider } from './context/ReadingListContext.jsx'
 import BookDetail from './pages/BookDetail.jsx'
 import HomePage from './pages/HomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import SpaceBookingPage from './pages/SpaceBookingPage.jsx'
 import './App.css'
 
 function App() {
@@ -11,23 +17,26 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link className="brand" to="/" onClick={() => window.scrollTo(0, 0)}>
-          <span className="brand-mark" aria-hidden="true">B</span>
-          <span>Between <em>the</em> Lines</span>
-        </Link>
-        <span className="header-note">Your neighborhood library</span>
-      </header>
-      <Routes>
-        <Route path="/" element={<HomePage navigate={navigate} />} />
-        <Route path="/books/:id" element={<BookDetail />} />
-      </Routes>
-      <footer className="site-footer">
-        <span>Made for curious minds.</span>
-        <span>Find your next favorite.</span>
-      </footer>
-    </div>
+    <ReadingListProvider>
+      <div className="app-shell">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage navigate={navigate} />} />
+          <Route path="/books/:id" element={<BookDetail />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/spaces/book" element={
+            <ProtectedRoute>
+              <SpaceBookingPage />
+            </ProtectedRoute>
+          } />
+        </Routes>
+        <footer className="site-footer">
+          <span>Made for curious minds.</span>
+          <span>Find your next favorite.</span>
+        </footer>
+      </div>
+    </ReadingListProvider>
   )
 }
 
