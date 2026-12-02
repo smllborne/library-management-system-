@@ -32,11 +32,15 @@ export class BooksController {
     return this.booksService.findOne(id);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
   @Patch(':id')
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateBookDto) {
     return this.booksService.update(id, dto);
   }
 
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('LIBRARIAN')
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.booksService.remove(id);
