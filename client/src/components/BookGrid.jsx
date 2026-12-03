@@ -13,7 +13,8 @@ function BookGrid({ genreId, search, navigate }) {
     if (genreId) params.set('genreId', genreId)
     if (search) params.set('search', search)
 
-    fetchApi(`/books${params.size ? `?${params.toString()}` : ''}`, controller.signal)
+    const query = params.toString()
+    fetchApi(`/books${query ? `?${query}` : ''}`, controller.signal)
       .then((result) => {
         if (!Array.isArray(result)) throw new Error('The catalog response was not valid.')
         setResult({
